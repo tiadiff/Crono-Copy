@@ -1,59 +1,50 @@
-# Crono-Copy
+# Crono-Copy for macOS: clipboard history in the menu bar
 
-A lightweight, native macOS menu bar application to track and manage your clipboard history.
+[![Latest version](https://img.shields.io/github/v/tag/tiadiff/Crono-Copy?label=version)](CHANGELOG.md)
+![macOS](https://img.shields.io/badge/macOS-menu%20bar-000000)
+![Swift](https://img.shields.io/badge/Swift-AppKit-F05138)
 
-<img width="269" height="228" alt="Schermata 2026-01-29 alle 10 23 00" src="https://github.com/user-attachments/assets/a8a08033-de7c-42df-94c8-036a349eb9a6" />
+A small clipboard manager for the Mac. It remembers the last 20 texts that you copied with `Cmd+C` and shows them under an icon in the menu bar. Click one to have it back on the clipboard.
 
-## 🚀 Features
+<img src="docs/images/clipboard-history-macos-menu-bar.png" width="300" alt="Crono-Copy open in the macOS menu bar with the list of the copied texts">
 
-- **Background Operation**: Runs silently in the macOS menu bar.
-- **Icon**: Look for the **Double Document icon** (📋/SF Symbol `doc.on.clipboard`) in your top right menu bar.
-- **Auto-Capture**: Automatically saves any text copied to the clipboard (`CMD+C`).
-- **Quick Recall**: Click the menu bar icon to view history. Clicking an item copies it back.
-- **Persistent Storage**: Saved in `history.json`.
-- **Native Design**: Gray-tinted icon compatible with both Light and Dark modes.
+[Install it](#install) · [Good to know](#good-to-know) · [Build from source](#build-from-source) · [Changes](CHANGELOG.md)
 
-## 🛠 Installation & Usage
+## Features
 
-1. **Download & Run**: You can start the program directly by double-clicking the `ClipboardHistory.app` included in this repository.
-2. **First Run**: Since it's an unsigned app, you might need to Right-Click -> Open, or allow it in System Settings -> Privacy & Security.
-3. **Menu Bar**: Once launched, it will only appear in the top-right menu bar. No Dock icon will be visible.
+- **Native and small.** One Swift file with AppKit, no other libraries, no Dock icon.
+- **Remembers after a restart.** The history is saved on your Mac.
+- **Light and dark menu bar,** with a standard system icon.
+- **One click to clear everything,** with *Reset History*.
 
+## Install
 
-## 🏗 How to Build from Source
+1. [Download the code as a ZIP](https://github.com/tiadiff/Crono-Copy/archive/refs/heads/main.zip) and extract it. The app is `ClipboardHistory.app`.
+2. Move it to *Applications* and open it.
+3. The app is not signed by an identified developer, so macOS blocks it the first time. Allow it in *System Settings > Privacy & Security*, with *Open Anyway*.
 
-If you want to compile the application yourself, you need **Swift** installed (included with Xcode Command Line Tools).
+The icon appears at the top right of the screen. To open the app at every login, add it in *System Settings > General > Login Items*.
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/tiadiff/Crono-Copy.git
-   cd Crono-Copy
-   ```
-2. Build the application using the provided script:
-   ```bash
-   sh build_app.sh
-   ```
-3. The `ClipboardHistory.app` will be generated in the current directory.
+The app in the repository is built for Intel. On a Mac with Apple Silicon it needs Rosetta 2, which macOS offers to install. [Building it yourself](#build-from-source) gives a native version.
 
-## � Changelog
+## Good to know
 
-### [1.0.2] - 2026-01-29
-- Standard macOS persistence: Clipboard history is now stored in the `~/Library/Application Support/com.user.clipboardhistory/` directory.
-- Automatic migration: Existing `history.json` files in the application's root directory are automatically moved to the new persistent location on first launch.
-- Directory management: The application now automatically creates the necessary Application Support directory if it does not exist.
-- Fixed an issue where clipboard history was lost when the application was closed or restarted due to varying working directories.
-- Improved reliability of history loading and saving by using a unified, system-standard path.
+- **The history is a plain text file:** `~/Library/Application Support/com.user.clipboardhistory/history.json`. If you copy a password, it is saved there until it is pushed out or you use *Reset History*.
+- Only texts are kept, not images or files.
+- The menu shows the first 30 characters of each text. The whole text is copied.
 
-### [1.0.1] - 2026-01-28
-- **Performance Optimization**: Implemented on-demand menu building.
-  The UI items are now generated only when clicking the icon, reducing background CPU usage.
-- **Disk I/O Improvement**: Optimized history persistence logic.
-- **Fixed**: Removed UI refresh overhead during background capture.
+## Build from source
 
-### [1.0.0] - 2026-01-28
-- Initial release.
-- Native Swift macOS application.
-- History tracking (up to 20 items).
-- SF Symbols integration.
-- Menu bar only (Accessory mode).
+You need the Xcode Command Line Tools (`xcode-select --install`).
 
+```sh
+git clone https://github.com/tiadiff/Crono-Copy.git
+cd Crono-Copy
+sh build_app.sh
+```
+
+The script compiles `ClipboardManager.swift` and creates `ClipboardHistory.app` in the same folder.
+
+## On Windows?
+
+[Crono-Copy for Windows](https://github.com/tiadiff/Crono-Copy-Windows) does the same in the system tray.
