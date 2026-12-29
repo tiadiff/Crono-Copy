@@ -3,6 +3,7 @@
 [![Latest version](https://img.shields.io/github/v/tag/tiadiff/Crono-Copy?label=version)](CHANGELOG.md)
 ![macOS](https://img.shields.io/badge/macOS-menu%20bar-000000)
 ![Swift](https://img.shields.io/badge/Swift-AppKit-F05138)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 A small clipboard manager for the Mac. It remembers the last 20 texts that you copied with `Cmd+C` and shows them under an icon in the menu bar. Click one to have it back on the clipboard.
 
@@ -48,3 +49,7 @@ The script compiles `ClipboardManager.swift` and creates `ClipboardHistory.app` 
 ## On Windows?
 
 [Crono-Copy for Windows](https://github.com/tiadiff/Crono-Copy-Windows) does the same in the system tray.
+
+## License
+
+[MIT](LICENSE)
